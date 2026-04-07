@@ -1,0 +1,66 @@
+[
+    {
+        "name": "Failed SSH Login",
+        "pattern": "Failed password for .* from",
+        "severity": "High",
+        "description": "Multiple failed SSH login attempts detected.",
+        "mitre_tactic": "Credential Access",
+        "mitre_id": "T1110"
+    },
+    {
+        "name": "Sudo Privilege Escalation",
+        "pattern": "COMMAND=/usr/bin/su",
+        "severity": "Medium",
+        "description": "User attempted to switch to root user using su.",
+        "mitre_tactic": "Privilege Escalation",
+        "mitre_id": "T1078"
+    },
+    {
+        "name": "Windows Failed Login",
+        "pattern": "EventID.*4625",
+        "severity": "High",
+        "description": "Windows Account Failed Logon.",
+        "mitre_tactic": "Credential Access",
+        "mitre_id": "T1110"
+    },
+    {
+        "name": "Firewall Deny",
+        "pattern": "Deny|Drop|Block",
+        "severity": "Low",
+        "description": "Firewall blocked a connection.",
+        "mitre_tactic": "Initial Access",
+        "mitre_id": "T1190"
+    },
+    {
+        "name": "Physical Access Denied",
+        "pattern": "Badge Access Denied",
+        "severity": "Medium",
+        "description": "Unauthorized physical access attempt.",
+        "mitre_tactic": "Physical Access",
+        "mitre_id": "T1060"
+    },
+    {
+        "name": "USB Device Connected",
+        "pattern": "New USB device found",
+        "severity": "Low",
+        "description": "A new USB device was connected to the system.",
+        "mitre_tactic": "Initial Access",
+        "mitre_id": "T1200"
+    },
+    {
+        "name": "SQL Injection Attempt",
+        "pattern": "UNION SELECT",
+        "severity": "High",
+        "description": "Potential SQL injection attempt detected in logs.",
+        "mitre_tactic": "Defense Evasion",
+        "mitre_id": "T1055"
+    },
+    {
+        "name": "Etc Shadow Access",
+        "pattern": "/etc/shadow",
+        "severity": "Critical",
+        "description": "Access to shadow file detected.",
+        "mitre_tactic": "Credential Access",
+        "mitre_id": "T1003"
+    }
+]

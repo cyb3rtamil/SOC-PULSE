@@ -1,0 +1,236 @@
+[
+    {
+        "name": "Malware Detection - Virus Found",
+        "pattern": "(virus|malware|trojan|ransomware|worm)\\s+(detected|found|identified)",
+        "severity": "CRITICAL",
+        "description": "Malicious software detected by antivirus or security system",
+        "mitre_tactic": "Execution",
+        "mitre_id": "TA0002",
+        "source_types": [
+            "security"
+        ]
+    },
+    {
+        "name": "Port Scan Detected",
+        "pattern": "port\\s+scan\\s+(detected|from)",
+        "severity": "CRITICAL",
+        "description": "Network port scanning activity detected",
+        "mitre_tactic": "Discovery",
+        "mitre_id": "TA0007",
+        "source_types": [
+            "network",
+            "security"
+        ]
+    },
+    {
+        "name": "DDoS Attack Pattern",
+        "pattern": "(ddos|syn\\s+flood|dos\\s+attack)",
+        "severity": "CRITICAL",
+        "description": "Distributed Denial of Service attack detected",
+        "mitre_tactic": "Impact",
+        "mitre_id": "TA0040",
+        "source_types": [
+            "network"
+        ]
+    },
+    {
+        "name": "Brute Force Login Attempt",
+        "pattern": "failed\\s+login.*attempt\\s+[3-9]|failed\\s+login.*attempt\\s+\\d{2,}",
+        "severity": "CRITICAL",
+        "description": "Multiple failed login attempts indicating brute force attack",
+        "mitre_tactic": "Credential Access",
+        "mitre_id": "TA0006",
+        "source_types": [
+            "access",
+            "audit",
+            "security"
+        ]
+    },
+    {
+        "name": "Privilege Escalation",
+        "pattern": "(escalated|elevated)\\s+privileges?\\s+to\\s+(root|admin|system)",
+        "severity": "CRITICAL",
+        "description": "User privilege escalation detected",
+        "mitre_tactic": "Privilege Escalation",
+        "mitre_id": "TA0004",
+        "source_types": [
+            "audit",
+            "security"
+        ]
+    },
+    {
+        "name": "SQL Injection Attempt",
+        "pattern": "(sql\\s+injection|union\\s+select|'\\s*or\\s*'?1'?\\s*=\\s*'?1|;\\s*drop\\s+table)",
+        "severity": "CRITICAL",
+        "description": "Potential SQL injection attack detected",
+        "mitre_tactic": "Initial Access",
+        "mitre_id": "TA0001",
+        "source_types": [
+            "database",
+            "application",
+            "access"
+        ]
+    },
+    {
+        "name": "Unauthorized Access Attempt",
+        "pattern": "(access\\s+denied|unauthorized|forbidden|403)",
+        "severity": "WARNING",
+        "description": "Unauthorized access attempt to protected resource",
+        "mitre_tactic": "Defense Evasion",
+        "mitre_id": "TA0005",
+        "source_types": [
+            "access",
+            "security",
+            "audit"
+        ]
+    },
+    {
+        "name": "Configuration Change",
+        "pattern": "(configuration|config)\\s+(changed|modified|updated)\\s+by",
+        "severity": "WARNING",
+        "description": "System or application configuration modified",
+        "mitre_tactic": "Defense Evasion",
+        "mitre_id": "TA0005",
+        "source_types": [
+            "audit"
+        ]
+    },
+    {
+        "name": "Backup Failure",
+        "pattern": "backup\\s+(failed|error|unable)",
+        "severity": "CRITICAL",
+        "description": "Backup operation failed - potential data loss risk",
+        "mitre_tactic": "Impact",
+        "mitre_id": "TA0040",
+        "source_types": [
+            "backup"
+        ]
+    },
+    {
+        "name": "Ransomware Indicator - File Encryption",
+        "pattern": "(encrypted|locked|ransom|.encrypted|.locked|access\\s+denied).*backup",
+        "severity": "CRITICAL",
+        "description": "Potential ransomware activity - files encrypted or backup access denied",
+        "mitre_tactic": "Impact",
+        "mitre_id": "TA0040",
+        "source_types": [
+            "backup",
+            "security",
+            "error"
+        ]
+    },
+    {
+        "name": "Critical Application Error",
+        "pattern": "(fatal|critical|exception|segmentation\\s+fault|core\\s+dumped)",
+        "severity": "ERROR",
+        "description": "Critical application error or crash detected",
+        "mitre_tactic": "Impact",
+        "mitre_id": "TA0040",
+        "source_types": [
+            "error",
+            "application"
+        ]
+    },
+    {
+        "name": "Database Connection Failure",
+        "pattern": "database\\s+(connection\\s+failed|authentication\\s+failed|access\\s+denied)",
+        "severity": "WARNING",
+        "description": "Database connection or authentication failure",
+        "mitre_tactic": "Credential Access",
+        "mitre_id": "TA0006",
+        "source_types": [
+            "database",
+            "application"
+        ]
+    },
+    {
+        "name": "Firewall Rule Violation",
+        "pattern": "(deny|drop|reject|block).*\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}",
+        "severity": "INFO",
+        "description": "Network traffic blocked by firewall rule",
+        "mitre_tactic": "Defense Evasion",
+        "mitre_id": "TA0005",
+        "source_types": [
+            "network"
+        ]
+    },
+    {
+        "name": "Suspicious Outbound Connection",
+        "pattern": "(connection|established).*:(4444|1337|31337|6667|12345)",
+        "severity": "CRITICAL",
+        "description": "Connection to suspicious port commonly used by malware",
+        "mitre_tactic": "Command and Control",
+        "mitre_id": "TA0011",
+        "source_types": [
+            "network"
+        ]
+    },
+    {
+        "name": "Account Created",
+        "pattern": "account\\s+created.*by\\s+(admin|root|system)",
+        "severity": "WARNING",
+        "description": "New user account created",
+        "mitre_tactic": "Persistence",
+        "mitre_id": "TA0003",
+        "source_types": [
+            "audit"
+        ]
+    },
+    {
+        "name": "Permission Change on Sensitive File",
+        "pattern": "permission.*changed.*(passwd|shadow|sudoers|config)",
+        "severity": "WARNING",
+        "description": "Permissions modified on sensitive system file",
+        "mitre_tactic": "Defense Evasion",
+        "mitre_id": "TA0005",
+        "source_types": [
+            "audit"
+        ]
+    },
+    {
+        "name": "Sensitive File Access",
+        "pattern": "(accessed|read|opened).*(confidential|secret|private|password)",
+        "severity": "WARNING",
+        "description": "Access to sensitive or confidential file",
+        "mitre_tactic": "Collection",
+        "mitre_id": "TA0009",
+        "source_types": [
+            "access",
+            "audit"
+        ]
+    },
+    {
+        "name": "Resource Exhaustion",
+        "pattern": "(out\\s+of\\s+memory|disk\\s+full|no\\s+space\\s+left|resource\\s+exhausted)",
+        "severity": "CRITICAL",
+        "description": "System resource exhaustion detected",
+        "mitre_tactic": "Impact",
+        "mitre_id": "TA0040",
+        "source_types": [
+            "error",
+            "system"
+        ]
+    },
+    {
+        "name": "Slow Database Query",
+        "pattern": "duration:\\s*[1-9]\\d+\\.\\d+s",
+        "severity": "WARNING",
+        "description": "Slow database query detected (>10 seconds)",
+        "mitre_tactic": "Impact",
+        "mitre_id": "TA0040",
+        "source_types": [
+            "database"
+        ]
+    },
+    {
+        "name": "VPN Connection Failure",
+        "pattern": "vpn\\s+tunnel\\s+(failed|terminated|down)",
+        "severity": "WARNING",
+        "description": "VPN connection failure or termination",
+        "mitre_tactic": "Defense Evasion",
+        "mitre_id": "TA0005",
+        "source_types": [
+            "network"
+        ]
+    }
+]

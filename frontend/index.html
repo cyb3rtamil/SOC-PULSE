@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOC-PULSE Enterprise | Security Operations</title>
+    <link rel="stylesheet" href="css/style.css?v=5">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="light-theme">
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="icon"><i class="fas fa-shield-alt"></i></span> SOC-PULSE
+            </div>
+            <nav>
+                <a href="#" class="nav-item active" data-target="dashboard">
+                    <span class="icon"><i class="fas fa-chart-line"></i></span> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-target="upload">
+                    <span class="icon"><i class="fas fa-file-import"></i></span> Ingest Logs
+                </a>
+                <a href="#" class="nav-item" data-target="search">
+                    <span class="icon"><i class="fas fa-search"></i></span> Search
+                </a>
+                <a href="#" class="nav-item" data-target="alerts">
+                    <span class="icon"><i class="fas fa-bell"></i></span> Alerts
+                </a>
+                <a href="#" class="nav-item" data-target="live-logs">
+                    <span class="icon"><i class="fas fa-satellite-dish"></i></span> Live Logs
+                </a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view active">
+                <header>
+                    <h1>Security Overview</h1>
+                    <button class="btn btn-primary" onclick="refreshStats()">Refresh Data</button>
+                </header>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Logs</h3>
+                        <p id="total-logs" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Alerts</h3>
+                        <p id="total-alerts" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card critical">
+                        <h3>High Severity</h3>
+                        <p id="high-sev" class="stat-value">0</p>
+                    </div>
+                </div>
+
+                <div class="recent-alerts-container">
+                    <h2>Recent High Severity Alerts</h2>
+                    <ul id="recent-alerts-list" class="alert-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Upload View -->
+            <section id="upload" class="view hidden">
+                <header>
+                    <h1>Log Ingestion</h1>
+                </header>
+                <div class="upload-container">
+                    <div class="source-selector">
+                        <label for="log-source-type">Select Log Source Type:</label>
+                        <select id="log-source-type" class="source-dropdown">
+                            <option value="generic">Generic / Auto-detect</option>
+                            <option value="windows_event">Windows Event Logs (XML)</option>
+                            <option value="syslog">System Logs (Syslog)</option>
+                            <option value="application">Application Logs</option>
+                            <option value="security">Security Logs (Antivirus/IDS)</option>
+                            <option value="audit">Audit Logs</option>
+                            <option value="network">Network Logs (Firewall/Router)</option>
+                            <option value="access">Access Logs (Auth/File Access)</option>
+                            <option value="error">Error Logs</option>
+                            <option value="database">Database Logs</option>
+                            <option value="backup">Backup Logs</option>
+                        </select>
+                    </div>
+                    <div class="drop-zone" id="drop-zone">
+                        <span class="icon"><i class="fas fa-cloud-upload-alt"></i></span>
+                        <p>Drag & Drop log files here or click to browse</p>
+                        <p class="hint">Supported formats: .log, .txt, .json, .xml</p>
+                        <input type="file" id="file-input" hidden>
+                    </div>
+                    <div id="upload-status" class="status-message"></div>
+                </div>
+            </section>
+
+            <!-- Search View -->
+            <section id="search" class="view hidden">
+                <header>
+                    <h1>Log Search</h1>
+                </header>
+                <div class="search-controls">
+                    <div class="search-bar">
+                        <input type="text" id="search-input"
+                            placeholder="Search logs (e.g., 'failed password', 'sudo')...">
+                        <button class="btn btn-primary" onclick="performSearch()">Search</button>
+                    </div>
+                    <div class="filter-bar">
+                        <label for="source-filter">Filter by Source:</label>
+                        <select id="source-filter" onchange="filterBySource()">
+                            <option value="all">All Sources</option>
+                            <option value="syslog">Syslog (Linux/Unix)</option>
+                            <option value="Application">Application</option>
+                            <option value="System">System</option>
+                            <option value="Security">Security</option>
+                            <option value="Microsoft-Windows-PowerShell/Operational">PowerShell</option>
+                            <option value="Microsoft-Windows-Windows Defender/Operational">Windows Defender</option>
+                            <option value="Microsoft-Windows-TaskScheduler/Operational">Task Scheduler</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="results-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 180px;">Timestamp</th>
+                                <th style="width: 100px;">Level</th>
+                                <th style="width: 200px;">Source</th>
+                                <th style="width: 150px;">User</th>
+                                <th style="width: 120px;">PID/TID</th>
+                                <th>Message</th>
+                                <th style="width: 60px;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="search-results">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Alerts View -->
+            <section id="alerts" class="view hidden">
+                <header>
+                    <h1>Security Alerts</h1>
+                </header>
+                <div class="results-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Rule</th>
+                                <th>MITRE</th>
+                                <th>Severity</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody id="all-alerts-list">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <!-- Live Logs View -->
+            <section id="live-logs" class="view hidden">
+                <header>
+                    <h1>Real-Time Log Stream</h1>
+                    <div class="stream-controls">
+                        <div class="filter-group">
+                            <label><i class="fas fa-filter"></i> Filters:</label>
+                            <select id="live-severity-filter" onchange="applyLiveFilters()">
+                                <option value="all">Severity: All</option>
+                                <option value="INFO">INFO</option>
+                                <option value="WARNING">WARNING</option>
+                                <option value="ERROR">ERROR</option>
+                                <option value="CRITICAL">CRITICAL</option>
+                            </select>
+                            <select id="live-source-filter" onchange="applyLiveFilters()">
+                                <option value="all">Source: All</option>
+                                <option value="syslog">Syslog</option>
+                                <option value="windows_event">Windows</option>
+                                <option value="network">Network</option>
+                                <option value="application">Application</option>
+                            </select>
+                        </div>
+                        <div class="action-group">
+                            <button id="toggle-stream" class="btn btn-primary" onclick="toggleLiveStream()">
+                                <span class="icon"><i class="fas fa-pause"></i></span> Pause
+                            </button>
+                            <button class="btn btn-secondary" onclick="clearLiveLogs()">
+                                <span class="icon"><i class="fas fa-eraser"></i></span> Clear
+                            </button>
+                        </div>
+                    </div>
+                </header>
+                <div class="live-stream-container">
+                    <div class="stream-header-row">
+                        <span class="col-ts">Timestamp</span>
+                        <span class="col-sev">Severity</span>
+                        <span class="col-src">Source</span>
+                        <span class="col-msg">Message</span>
+                        <span class="col-act">Actions</span>
+                    </div>
+                    <div id="live-log-stream" class="stream-content">
+                        <div class="log-entry-placeholder">Waiting for real-time telemetry...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Log Details Modal -->
+            <div id="log-details-modal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="closeLogDetails()">&times;</span>
+                    <h2>Log Details</h2>
+                    <div id="log-details-json" class="json-viewer"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/app.js?v=6"></script>
+</body>
+
+</html>
